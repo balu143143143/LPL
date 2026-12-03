@@ -926,17 +926,33 @@ footer {
     </div>
 </footer>
 
-<!-- PREVIEW MODAL -->
+<!-- PDF PREVIEW MODAL -->
 <div class="modal" id="previewModal" onclick="closeOutside(event)">
+
     <div class="modal-content">
-        <button class="modal-close" onclick="closePreview()">×</button>
-        <h2 id="modalTitle">PDF Preview</h2>
-        <p id="modalDescription"></p>
-        <br>
-        <p>PDF preview will be available when the actual PDF file is added.</p>
+
+        <div class="modal-header">
+            <h2 id="modalTitle">PDF Preview</h2>
+            <button class="close-btn" onclick="closePreview()" aria-label="Close">×</button>
+        </div>
+
+        <p class="modal-description" id="modalDescription"></p>
+
+        <iframe
+            id="pdfFrame"
+            class="pdf-frame"
+            src="about:blank"
+            title="PDF Preview">
+        </iframe>
+
+        <div class="modal-footer">
+            <a id="modalDownload" class="btn download-btn" href="#" download>
+                ⬇ Download PDF
+            </a>
+        </div>
+
     </div>
 </div>
-
 <script>
 // Mobile menu
 function toggleMenu() {
