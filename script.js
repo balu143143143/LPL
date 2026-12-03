@@ -12,13 +12,7 @@ const courses = [
         icon: "🐍",
         pdf: "Python_Notes_White_BlackCode.pdf"
     },
-     {
-        title: "DSA(DATA STRUCTURE AND ALGORITHEMS Complete Notes",
-        description: "Learn DSA programming from basics to advanced concepts.",
-        category: "Beginner",
-        icon: "🐍",
-        pdf: "Python_Notes_White_BlackCode.pdf"
-    },
+     
     {
         title: "C Programming Basics",
         description: "Learn C language, variables, loops, functions and more.",
