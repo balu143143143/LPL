@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CodeLibrary | Learn Programming</title>ki
+<title>CodeLibrary | Learn Programming</title>
 
 <style>
 * {
@@ -13,14 +13,14 @@
     box-sizing: border-box;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
     font-family: Arial, Helvetica, sans-serif;
     background: #ffffff;
     color: #111111;
-}
-
-html {
-    scroll-behavior: smooth;
 }
 
 a {
@@ -434,15 +434,26 @@ footer {
     font-size: 12px;
 }
 
-/* PREVIEW MODAL */
+/* NO RESULTS */
+
+.no-results {
+    display: none;
+    text-align: center;
+    padding: 35px;
+    color: #777777;
+    grid-column: 1/-1;
+}
+
+/* PDF PREVIEW MODAL */
 
 .modal {
     display: none;
     position: fixed;
     inset: 0;
-    background: rgba(0,0,0,0.6);
+    background: rgba(0,0,0,0.82);
     z-index: 999;
     padding: 20px;
+    overflow-y: auto;
     align-items: center;
     justify-content: center;
 }
@@ -452,37 +463,69 @@ footer {
 }
 
 .modal-content {
-    background: white;
-    padding: 28px;
-    border-radius: 12px;
+    background: #17171c;
+    border: 1px solid #33333b;
     width: 100%;
-    max-width: 420px;
+    max-width: 950px;
+    border-radius: 18px;
+    padding: 22px;
+    position: relative;
+    margin: auto;
 }
 
-.modal-content h2 {
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
     margin-bottom: 12px;
 }
 
-.modal-content p {
-    color: #666666;
-    line-height: 1.6;
-    font-size: 14px;
+.modal-header h2 {
+    font-size: 23px;
+    color: white;
 }
 
-.modal-close {
-    float: right;
+.modal-description {
+    color: #aaaaaa;
+    line-height: 1.5;
+    margin-bottom: 15px;
+}
+
+.close-btn {
+    background: #292930;
+    color: white;
     border: none;
-    background: none;
     font-size: 25px;
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
     cursor: pointer;
+    flex-shrink: 0;
 }
 
-.no-results {
-    display: none;
-    text-align: center;
-    padding: 35px;
-    color: #777777;
-    grid-column: 1/-1;
+.close-btn:hover {
+    background: #dc2626;
+}
+
+.pdf-frame {
+    width: 100%;
+    height: 70vh;
+    min-height: 400px;
+    background: white;
+    border: 1px solid #444;
+    border-radius: 10px;
+}
+
+.modal-footer {
+    margin-top: 15px;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.modal-footer .download-btn {
+    flex: none;
+    min-width: 180px;
 }
 
 /* RESPONSIVE */
@@ -548,6 +591,7 @@ footer {
     }
 
     .language-grid {
+        grid-template-columns: repeat(2, 1fr);
         gap: 12px;
     }
 
@@ -574,121 +618,6 @@ footer {
     .footer-content {
         flex-direction: column;
     }
-}
-/* MODAL */
-.modal {
-    display: none;
-    position: fixed;
-    inset: 0;
-    background: rgba(0, 0, 0, 0.82);
-    z-index: 100;
-    padding: 20px;
-    overflow-y: auto;
-    align-items: center;
-    justify-content: center;
-}
-
-.modal.show {
-    display: flex;
-}
-
-.modal-content {
-    background: #17171c;
-    border: 1px solid #33333b;
-    width: 100%;
-    max-width: 950px;
-    border-radius: 18px;
-    padding: 22px;
-    position: relative;
-    margin: auto;
-}
-
-.modal-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 15px;
-    margin-bottom: 12px;
-}
-
-.modal-header h2 {
-    font-size: 23px;
-}
-
-.modal-description {
-    color: #aaa;
-    line-height: 1.5;
-    margin-bottom: 15px;
-}
-
-.close-btn {
-    background: #292930;
-    color: white;
-    border: none;
-    font-size: 25px;
-    width: 40px;
-    height: 40px;
-    border-radius: 10px;
-    cursor: pointer;
-}
-
-.close-btn:hover {
-    background: #dc2626;
-}
-
-.pdf-frame {
-    width: 100%;
-    height: 70vh;
-    min-height: 400px;
-    background: white;
-    border: 1px solid #444;
-    border-radius: 10px;
-}
-
-.modal-footer {
-    margin-top: 15px;
-    display: flex;
-    justify-content: flex-end;
-}
-
-.modal-footer .download-btn {
-    flex: none;
-    min-width: 180px;
-}
-
-/* FOOTER */
-.footer {
-    text-align: center;
-    color: #71717a;
-    padding: 30px 15px;
-    border-top: 1px solid #222;
-}
-
-/* MOBILE */
-@media (max-width: 600px) {
-    .navbar {
-        padding: 16px 20px;
-    }
-
-    .filters {
-        padding: 15px 20px;
-    }
-
-    .search-box {
-        padding: 0 20px 15px;
-    }
-
-    .container {
-        padding: 15px 20px 40px;
-    }
-
-    .section-heading h1 {
-        font-size: 25px;
-    }
-
-    .card {
-        padding: 20px;
-    }
 
     .modal {
         padding: 10px;
@@ -707,6 +636,10 @@ footer {
     .modal-header h2 {
         font-size: 19px;
     }
+
+    .modal-footer .download-btn {
+        width: 100%;
+    }
 }
 </style>
 </head>
@@ -714,11 +647,20 @@ footer {
 <body>
 
 <!-- NAVBAR -->
+
 <header>
     <nav class="navbar">
-        <a href="#" class="logo">Code<span>Library</span></a>
 
-        <button class="menu-btn" onclick="toggleMenu()">☰</button>
+        <a href="#" class="logo">
+            Code<span>Library</span>
+        </a>
+
+        <button
+            class="menu-btn"
+            onclick="toggleMenu()"
+            aria-label="Open menu">
+            ☰
+        </button>
 
         <div class="nav-links" id="navLinks">
             <a href="#">Home</a>
@@ -726,15 +668,22 @@ footer {
             <a href="#pdfs">PDF Library</a>
             <a href="#about">About</a>
         </div>
+
     </nav>
 </header>
 
 <!-- HERO SECTION -->
-<section class="hero">
-    <span class="hero-label">Free Programming Resources</span>
 
-    <h1>Learn Programming.<br>
-    <span>One Step at a Time.</span></h1>
+<section class="hero">
+
+    <span class="hero-label">
+        Free Programming Resources
+    </span>
+
+    <h1>
+        Learn Programming.<br>
+        <span>One Step at a Time.</span>
+    </h1>
 
     <p>
         Discover computer languages, explore programming concepts,
@@ -742,118 +691,253 @@ footer {
     </p>
 
     <div class="search-box">
-        <input type="text" id="searchInput"
-        placeholder="Search programming languages or PDFs...">
 
-        <button onclick="searchResources()">Search</button>
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="Search programming languages or PDFs...">
+
+        <button onclick="searchResources()">
+            Search
+        </button>
+
     </div>
+
 </section>
 
 <!-- LANGUAGES SECTION -->
+
 <section class="content-section" id="languages">
 
     <div class="section-header">
+
         <div>
             <h2>Popular Languages</h2>
             <p>Explore programming languages and start learning.</p>
         </div>
-        <a href="Python_Notes_White_BlackCode.pdf" class="view-all">View All →</a>
+
+        <a href="#pdfs" class="view-all">
+            View All →
+        </a>
+
     </div>
 
     <div class="language-grid" id="languageGrid">
 
-        <div class="language-card" data-search="python beginner programming">
+        <div class="language-card"
+             data-search="python beginner programming">
+
             <div class="lang-icon">🐍</div>
+
             <h3>Python</h3>
-            <p>Simple and powerful language for AI, automation and development.</p>
-            <a href="#pdfs" class="card-link">Explore PDFs →</a>
+
+            <p>
+                Simple and powerful language for AI, automation and development.
+            </p>
+
+            <a href="#pdfs" class="card-link">
+                Explore PDFs →
+            </a>
+
         </div>
 
-        <div class="language-card" data-search="java programming object oriented">
+        <div class="language-card"
+             data-search="java programming object oriented">
+
             <div class="lang-icon">☕</div>
+
             <h3>Java</h3>
-            <p>Learn object-oriented programming and software development.</p>
-            <a href="#pdfs" class="card-link">Explore PDFs →</a>
+
+            <p>
+                Learn object-oriented programming and software development.
+            </p>
+
+            <a href="#pdfs" class="card-link">
+                Explore PDFs →
+            </a>
+
         </div>
 
-        <div class="language-card" data-search="c language basics">
+        <div class="language-card"
+             data-search="c language basics">
+
             <div class="lang-icon">💻</div>
+
             <h3>C Language</h3>
-            <p>Understand programming fundamentals and logic building.</p>
-            <a href="#pdfs" class="card-link">Explore PDFs →</a>
+
+            <p>
+                Understand programming fundamentals and logic building.
+            </p>
+
+            <a href="#pdfs" class="card-link">
+                Explore PDFs →
+            </a>
+
         </div>
 
-        <div class="language-card" data-search="html css web development">
+        <div class="language-card"
+             data-search="html css web development">
+
             <div class="lang-icon">🌐</div>
+
             <h3>HTML & CSS</h3>
-            <p>Build websites and learn the basics of web design.</p>
-            <a href="#pdfs" class="card-link">Explore PDFs →</a>
+
+            <p>
+                Build websites and learn the basics of web design.
+            </p>
+
+            <a href="#pdfs" class="card-link">
+                Explore PDFs →
+            </a>
+
         </div>
 
-        <div class="language-card" data-search="javascript web programming">
+        <div class="language-card"
+             data-search="javascript web programming">
+
             <div class="lang-icon">⚡</div>
+
             <h3>JavaScript</h3>
-            <p>Make websites interactive with JavaScript programming.</p>
-            <a href="#pdfs" class="card-link">Explore PDFs →</a>
+
+            <p>
+                Make websites interactive with JavaScript programming.
+            </p>
+
+            <a href="#pdfs" class="card-link">
+                Explore PDFs →
+            </a>
+
         </div>
 
-        <div class="language-card" data-search="c++ cpp programming">
+        <div class="language-card"
+             data-search="c++ cpp programming">
+
             <div class="lang-icon">⚙️</div>
+
             <h3>C++</h3>
-            <p>Learn advanced programming, classes and data structures.</p>
-            <a href="#pdfs" class="card-link">Explore PDFs →</a>
+
+            <p>
+                Learn advanced programming, classes and data structures.
+            </p>
+
+            <a href="#pdfs" class="card-link">
+                Explore PDFs →
+            </a>
+
         </div>
 
-        <div class="language-card" data-search="sql database">
+        <div class="language-card"
+             data-search="sql database">
+
             <div class="lang-icon">🗄️</div>
+
             <h3>SQL</h3>
-            <p>Learn databases, queries and data management.</p>
-            <a href="#pdfs" class="card-link">Explore PDFs →</a>
+
+            <p>
+                Learn databases, queries and data management.
+            </p>
+
+            <a href="#pdfs" class="card-link">
+                Explore PDFs →
+            </a>
+
         </div>
 
-        <div class="language-card" data-search="php server web programming">
+        <div class="language-card"
+             data-search="php server web programming">
+
             <div class="lang-icon">🔧</div>
+
             <h3>PHP</h3>
-            <p>Learn server-side programming and dynamic websites.</p>
-            <a href="#pdfs" class="card-link">Explore PDFs →</a>
+
+            <p>
+                Learn server-side programming and dynamic websites.
+            </p>
+
+            <a href="#pdfs" class="card-link">
+                Explore PDFs →
+            </a>
+
         </div>
 
     </div>
+
+    <div class="no-results" id="languageNoResults">
+        No programming languages found.
+    </div>
+
 </section>
 
 <!-- ADVERTISEMENT PLACE -->
+
 <div class="ad-container">
+
     <div>
         <span class="ad-label">ADVERTISEMENT</span>
         Ad space
     </div>
+
 </div>
 
 <!-- PDF SECTION -->
+
 <section class="content-section" id="pdfs">
 
     <div class="section-header">
+
         <div>
             <h2>PDF Library</h2>
-            <p>Download programming notes and learning resources.</p>
+            <p>
+                Download programming notes and learning resources.
+            </p>
         </div>
+
     </div>
 
+    <!-- FILTER BUTTONS -->
+
     <div class="filters">
-        <button class="filter-btn active" onclick="filterPDFs('all',this)">All</button>
-        <button class="filter-btn" onclick="filterPDFs('beginner',this)">Beginner</button>
-        <button class="filter-btn" onclick="filterPDFs('web',this)">Web Development</button>
-        <button class="filter-btn" onclick="filterPDFs('advanced',this)">Advanced</button>
+
+        <button
+            class="filter-btn active"
+            onclick="filterPDFs('all',this)">
+            All
+        </button>
+
+        <button
+            class="filter-btn"
+            onclick="filterPDFs('beginner',this)">
+            Beginner
+        </button>
+
+        <button
+            class="filter-btn"
+            onclick="filterPDFs('web',this)">
+            Web Development
+        </button>
+
+        <button
+            class="filter-btn"
+            onclick="filterPDFs('advanced',this)">
+            Advanced
+        </button>
+
     </div>
+
+    <!-- PDF GRID -->
 
     <div class="pdf-grid" id="pdfGrid">
 
         <!-- PDF 1 -->
-        <div class="pdf-card" data-category="beginner"
-        data-search="python complete notes python programming beginner">
+
+        <div class="pdf-card"
+             data-category="beginner"
+             data-search="python complete notes python programming beginner">
 
             <div class="pdf-icon">📄</div>
+
             <h3>Python Complete Notes</h3>
+
             <p class="pdf-description">
                 Learn Python from basics, variables, operators,
                 loops and functions.
@@ -865,24 +949,38 @@ footer {
             </div>
 
             <div class="pdf-actions">
-                <button class="preview-btn"
-                onclick="showPreview('Python Complete Notes',
-                'Python programming notes for beginners.')">
-                Preview
+
+                <button
+                    class="preview-btn"
+                    onclick="showPreview(
+                        'Python Complete Notes',
+                        'Python programming notes for beginners.',
+                        'pdfs/python.pdf'
+                    )">
+                    Preview
                 </button>
 
-                <a href="Python_Notes_White_BlackCode.pdf " class="download-btn" download>
+                <a
+                    href="pdfs/python.pdf"
+                    class="download-btn"
+                    download>
                     ↓ Download
                 </a>
+
             </div>
+
         </div>
 
         <!-- PDF 2 -->
-        <div class="pdf-card" data-category="beginner"
-        data-search="c language complete notes programming">
+
+        <div class="pdf-card"
+             data-category="beginner"
+             data-search="c language complete notes programming">
 
             <div class="pdf-icon">📄</div>
+
             <h3>C Programming Basics</h3>
+
             <p class="pdf-description">
                 Learn C programming, data types, conditions,
                 loops and functions.
@@ -894,24 +992,38 @@ footer {
             </div>
 
             <div class="pdf-actions">
-                <button class="preview-btn"
-                onclick="showPreview('C Programming Basics',
-                'C language notes covering programming fundamentals.')">
-                Preview
+
+                <button
+                    class="preview-btn"
+                    onclick="showPreview(
+                        'C Programming Basics',
+                        'C language notes covering programming fundamentals.',
+                        'pdfs/c-language.pdf'
+                    )">
+                    Preview
                 </button>
 
-                <a href="pdfs/c-language.pdf" class="download-btn" download>
+                <a
+                    href="pdfs/c-language.pdf"
+                    class="download-btn"
+                    download>
                     ↓ Download
                 </a>
+
             </div>
+
         </div>
 
         <!-- PDF 3 -->
-        <div class="pdf-card" data-category="web"
-        data-search="html complete guide website development">
+
+        <div class="pdf-card"
+             data-category="web"
+             data-search="html complete guide website development">
 
             <div class="pdf-icon">📄</div>
+
             <h3>HTML Complete Guide</h3>
+
             <p class="pdf-description">
                 Learn HTML tags, forms, tables, links and webpage structure.
             </p>
@@ -922,24 +1034,38 @@ footer {
             </div>
 
             <div class="pdf-actions">
-                <button class="preview-btn"
-                onclick="showPreview('HTML Complete Guide',
-                'HTML guide for building webpages.')">
-                Preview
+
+                <button
+                    class="preview-btn"
+                    onclick="showPreview(
+                        'HTML Complete Guide',
+                        'HTML guide for building webpages.',
+                        'pdfs/html.pdf'
+                    )">
+                    Preview
                 </button>
 
-                <a href="pdfs/html.pdf" class="download-btn" download>
+                <a
+                    href="pdfs/html.pdf"
+                    class="download-btn"
+                    download>
                     ↓ Download
                 </a>
+
             </div>
+
         </div>
 
         <!-- PDF 4 -->
-        <div class="pdf-card" data-category="web"
-        data-search="css styling responsive web design">
+
+        <div class="pdf-card"
+             data-category="web"
+             data-search="css styling responsive web design">
 
             <div class="pdf-icon">📄</div>
+
             <h3>CSS Web Design</h3>
+
             <p class="pdf-description">
                 Learn colors, layouts, flexbox, grid and responsive design.
             </p>
@@ -950,24 +1076,38 @@ footer {
             </div>
 
             <div class="pdf-actions">
-                <button class="preview-btn"
-                onclick="showPreview('CSS Web Design',
-                'CSS styling and responsive web design notes.')">
-                Preview
+
+                <button
+                    class="preview-btn"
+                    onclick="showPreview(
+                        'CSS Web Design',
+                        'CSS styling and responsive web design notes.',
+                        'pdfs/css.pdf'
+                    )">
+                    Preview
                 </button>
 
-                <a href="pdfs/css.pdf" class="download-btn" download>
+                <a
+                    href="pdfs/css.pdf"
+                    class="download-btn"
+                    download>
                     ↓ Download
                 </a>
+
             </div>
+
         </div>
 
         <!-- PDF 5 -->
-        <div class="pdf-card" data-category="advanced"
-        data-search="javascript advanced web programming">
+
+        <div class="pdf-card"
+             data-category="advanced"
+             data-search="javascript advanced web programming">
 
             <div class="pdf-icon">📄</div>
+
             <h3>JavaScript Guide</h3>
+
             <p class="pdf-description">
                 Learn variables, functions, DOM, events and interactive websites.
             </p>
@@ -978,24 +1118,38 @@ footer {
             </div>
 
             <div class="pdf-actions">
-                <button class="preview-btn"
-                onclick="showPreview('JavaScript Guide',
-                'JavaScript programming and interactive website guide.')">
-                Preview
+
+                <button
+                    class="preview-btn"
+                    onclick="showPreview(
+                        'JavaScript Guide',
+                        'JavaScript programming and interactive website guide.',
+                        'pdfs/javascript.pdf'
+                    )">
+                    Preview
                 </button>
 
-                <a href="pdfs/javascript.pdf" class="download-btn" download>
+                <a
+                    href="pdfs/javascript.pdf"
+                    class="download-btn"
+                    download>
                     ↓ Download
                 </a>
+
             </div>
+
         </div>
 
         <!-- PDF 6 -->
-        <div class="pdf-card" data-category="advanced"
-        data-search="sql database queries">
+
+        <div class="pdf-card"
+             data-category="advanced"
+             data-search="sql database queries">
 
             <div class="pdf-icon">📄</div>
+
             <h3>SQL Database Notes</h3>
+
             <p class="pdf-description">
                 Learn SQL queries, database tables, insert, update and select.
             </p>
@@ -1006,42 +1160,62 @@ footer {
             </div>
 
             <div class="pdf-actions">
-                <button class="preview-btn"
-                onclick="showPreview('SQL Database Notes',
-                'SQL notes for learning database concepts.')">
-                Preview
+
+                <button
+                    class="preview-btn"
+                    onclick="showPreview(
+                        'SQL Database Notes',
+                        'SQL notes for learning database concepts.',
+                        'pdfs/sql.pdf'
+                    )">
+                    Preview
                 </button>
 
-                <a href="pdfs/sql.pdf" class="download-btn" download>
+                <a
+                    href="pdfs/sql.pdf"
+                    class="download-btn"
+                    download>
                     ↓ Download
                 </a>
+
             </div>
+
         </div>
 
-        <div class="no-results" id="noResults">
-            No resources found.
+        <div class="no-results" id="pdfNoResults">
+            No PDF resources found.
         </div>
 
     </div>
+
 </section>
 
 <!-- ABOUT -->
+
 <section class="about-section" id="about">
+
     <h2>About CodeLibrary</h2>
+
     <p>
         CodeLibrary is a programming resource platform designed
         to help students and beginners learn computer languages.
         Explore learning materials, improve your coding knowledge
         and access programming PDFs in one place.
     </p>
+
 </section>
 
 <!-- FOOTER -->
+
 <footer>
+
     <div class="footer-content">
 
         <div>
-            <a href="#" class="logo">Code<span>Library</span></a>
+            <a href="#" class="logo">
+                Code<span>Library</span>
+            </a>
+
             <p>Learn programming. Build your future.</p>
         </div>
 
@@ -1057,19 +1231,37 @@ footer {
     <div class="copyright">
         © 2026 CodeLibrary. All rights reserved.
     </div>
+
 </footer>
 
 <!-- PDF PREVIEW MODAL -->
-<div class="modal" id="previewModal" onclick="closeOutside(event)">
+
+<div
+    class="modal"
+    id="previewModal"
+    onclick="closeOutside(event)">
 
     <div class="modal-content">
 
         <div class="modal-header">
-            <h2 id="modalTitle">PDF Preview</h2>
-            <button class="close-btn" onclick="closePreview()" aria-label="Close">×</button>
+
+            <h2 id="modalTitle">
+                PDF Preview
+            </h2>
+
+            <button
+                class="close-btn"
+                onclick="closePreview()"
+                aria-label="Close preview">
+                ×
+            </button>
+
         </div>
 
-        <p class="modal-description" id="modalDescription"></p>
+        <p
+            class="modal-description"
+            id="modalDescription">
+        </p>
 
         <iframe
             id="pdfFrame"
@@ -1079,116 +1271,334 @@ footer {
         </iframe>
 
         <div class="modal-footer">
-            <a id="modalDownload" class="btn download-btn" href="#" download>
-                ⬇ Download PDF
+
+            <a
+                id="modalDownload"
+                class="download-btn"
+                href="#"
+                download>
+                ↓ Download PDF
             </a>
+
         </div>
 
     </div>
+
 </div>
+
 <script>
-// Mobile menu
+
+/* =================================
+   MOBILE MENU
+================================= */
+
 function toggleMenu() {
-    document.getElementById("navLinks").classList.toggle("open");
+
+    document
+        .getElementById("navLinks")
+        .classList.toggle("open");
+
 }
 
-// Search
-function searchResources() {
-    const query = document.getElementById("searchInput")
-        .value.toLowerCase().trim();
 
-    const languages = document.querySelectorAll(".language-card");
-    const pdfs = document.querySelectorAll(".pdf-card");
-    let found = 0;
+/* =================================
+   NAVIGATION MENU CLOSE
+================================= */
 
-    languages.forEach(card => {
-        const text = card.innerText.toLowerCase();
-        const data = (card.dataset.search || "").toLowerCase();
-        const match = !query || text.includes(query) || data.includes(query);
+document.querySelectorAll(".nav-links a").forEach(link => {
 
-        card.style.display = match ? "" : "none";
-        if (match) found++;
+    link.addEventListener("click", function() {
+
+        document
+            .getElementById("navLinks")
+            .classList.remove("open");
+
     });
 
-    pdfs.forEach(card => {
-        const text = card.innerText.toLowerCase();
-        const data = (card.dataset.search || "").toLowerCase();
-        const match = !query || text.includes(query) || data.includes(query);
-
-        card.style.display = match ? "" : "none";
-        if (match) found++;
-    });
-
-    document.getElementById("noResults").style.display =
-        found === 0 ? "block" : "none";
-
-    if (query) {
-        document.getElementById("pdfs").scrollIntoView({
-            behavior: "smooth"
-        });
-    }
-}
-
-// Search Enter key
-document.getElementById("searchInput").addEventListener("keydown", function(e) {
-    if (e.key === "Enter") {
-        searchResources();
-    }
 });
 
-// PDF Category filter
-function filterPDFs(category, button) {
-    document.querySelectorAll(".filter-btn").forEach(btn => {
-        btn.classList.remove("active");
+
+/* =================================
+   SEARCH AND CATEGORY FILTERS
+================================= */
+
+let activeCategory = "all";
+
+function searchResources() {
+
+    applyFilters();
+
+    const query = document
+        .getElementById("searchInput")
+        .value.trim();
+
+    if (query) {
+
+        document
+            .getElementById("pdfs")
+            .scrollIntoView({
+                behavior: "smooth"
+            });
+
+    }
+
+}
+
+
+function applyFilters() {
+
+    const query = document
+        .getElementById("searchInput")
+        .value
+        .toLowerCase()
+        .trim();
+
+    let languageCount = 0;
+    let pdfCount = 0;
+
+
+    // Search languages
+
+    document.querySelectorAll(".language-card").forEach(card => {
+
+        const text = card.innerText.toLowerCase();
+
+        const data = (
+            card.dataset.search || ""
+        ).toLowerCase();
+
+        const match =
+            !query ||
+            text.includes(query) ||
+            data.includes(query);
+
+        card.style.display = match ? "" : "none";
+
+        if (match) {
+            languageCount++;
+        }
+
     });
+
+
+    // Search PDFs and apply category
+
+    document.querySelectorAll(".pdf-card").forEach(card => {
+
+        const text = card.innerText.toLowerCase();
+
+        const data = (
+            card.dataset.search || ""
+        ).toLowerCase();
+
+        const matchesSearch =
+            !query ||
+            text.includes(query) ||
+            data.includes(query);
+
+        const matchesCategory =
+            activeCategory === "all" ||
+            card.dataset.category === activeCategory;
+
+        const visible =
+            matchesSearch && matchesCategory;
+
+        card.style.display = visible ? "" : "none";
+
+        if (visible) {
+            pdfCount++;
+        }
+
+    });
+
+
+    // Separate no-result messages
+
+    document.getElementById(
+        "languageNoResults"
+    ).style.display =
+        languageCount === 0 ? "block" : "none";
+
+
+    document.getElementById(
+        "pdfNoResults"
+    ).style.display =
+        pdfCount === 0 ? "block" : "none";
+
+}
+
+
+/* =================================
+   ENTER KEY SEARCH
+================================= */
+
+document
+    .getElementById("searchInput")
+    .addEventListener("keydown", function(event) {
+
+        if (event.key === "Enter") {
+
+            searchResources();
+
+        }
+
+    });
+
+
+/* =================================
+   PDF CATEGORY FILTER
+================================= */
+
+function filterPDFs(category, button) {
+
+    activeCategory = category;
+
+    document
+        .querySelectorAll(".filter-btn")
+        .forEach(btn => {
+
+            btn.classList.remove("active");
+
+        });
 
     button.classList.add("active");
 
-    let visible = 0;
+    // Reset search
 
-    document.querySelectorAll(".pdf-card").forEach(card => {
-        const match = category === "all" ||
-            card.dataset.category === category;
+    document
+        .getElementById("searchInput")
+        .value = "";
 
-        card.style.display = match ? "" : "none";
+    applyFilters();
 
-        if (match) visible++;
-    });
-
-    document.getElementById("noResults").style.display =
-        visible === 0 ? "block" : "none";
-
-    // Reset search when using category filters
-    document.getElementById("searchInput").value = "";
-
-    document.querySelectorAll(".language-card").forEach(card => {
-        card.style.display = "";
-    });
 }
 
-// Preview popup
-function showPreview(title, description) {
-    document.getElementById("modalTitle").textContent = title;
-    document.getElementById("modalDescription").textContent = description;
-    document.getElementById("previewModal").classList.add("show");
+
+/* =================================
+   PDF PREVIEW
+================================= */
+
+let previousBodyOverflow = "";
+
+function showPreview(title, description, pdfPath) {
+
+    const modal = document.getElementById("previewModal");
+
+    const titleElement = document.getElementById("modalTitle");
+
+    const descriptionElement =
+        document.getElementById("modalDescription");
+
+    const pdfFrame = document.getElementById("pdfFrame");
+
+    const downloadLink =
+        document.getElementById("modalDownload");
+
+
+    // Set title
+
+    titleElement.textContent = title;
+
+
+    // Set description
+
+    descriptionElement.textContent = description;
+
+
+    // Load PDF inside iframe
+
+    pdfFrame.src = pdfPath;
+
+
+    // Set download link
+
+    downloadLink.href = pdfPath;
+
+    downloadLink.setAttribute(
+        "download",
+        title + ".pdf"
+    );
+
+
+    // Remember previous scroll setting
+
+    previousBodyOverflow = document.body.style.overflow;
+
+
+    // Open modal
+
+    modal.classList.add("show");
+
+
+    // Prevent background scrolling
+
+    document.body.style.overflow = "hidden";
+
 }
+
+
+/* =================================
+   CLOSE PDF PREVIEW
+================================= */
 
 function closePreview() {
-    document.getElementById("previewModal").classList.remove("show");
+
+    const modal = document.getElementById("previewModal");
+
+    const pdfFrame = document.getElementById("pdfFrame");
+
+
+    // Close modal
+
+    modal.classList.remove("show");
+
+
+    // Stop PDF loading
+
+    pdfFrame.src = "about:blank";
+
+
+    // Restore background scrolling
+
+    document.body.style.overflow = previousBodyOverflow;
+
 }
+
+
+/* =================================
+   CLOSE WHEN CLICKING OUTSIDE
+================================= */
 
 function closeOutside(event) {
+
     if (event.target.id === "previewModal") {
+
         closePreview();
+
     }
+
 }
 
-// Close menu after clicking link
-document.querySelectorAll(".nav-links a").forEach(link => {
-    link.addEventListener("click", function() {
-        document.getElementById("navLinks").classList.remove("open");
-    });
+
+/* =================================
+   ESCAPE KEY
+================================= */
+
+document.addEventListener("keydown", function(event) {
+
+    const modal = document.getElementById("previewModal");
+
+    if (
+        event.key === "Escape" &&
+        modal.classList.contains("show")
+    ) {
+
+        closePreview();
+
+    }
+
 });
+
 </script>
 
 </body>
