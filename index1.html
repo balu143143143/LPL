@@ -1,0 +1,47 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CodeLibrary - Video Library</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+    <h2>Code<span>Library</span></h2>
+    <button id="menuBtn">☰</button>
+</header>
+
+<main>
+    <nav class="categories">
+        <button class="active" data-category="All">All</button>
+        <button data-category="Basic">Basic</button>
+        <button data-category="Beginner">Beginner</button>
+        <button data-category="Advanced">Advanced</button>
+    </nav>
+
+    <input type="text" id="search"
+    placeholder="Search programming videos...">
+
+    <section class="container">
+        <h1>Programming Video Library</h1>
+        <p>Learn programming step by step with video tutorials.</p>
+
+        <div class="video-grid" id="videoGrid"></div>
+    </section>
+</main>
+
+<!-- Video Player -->
+<div class="modal" id="videoModal">
+    <div class="modal-content">
+        <button id="closeBtn">✕</button>
+        <h2 id="videoTitle"></h2>
+        <video id="player" controls playsinline></video>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
